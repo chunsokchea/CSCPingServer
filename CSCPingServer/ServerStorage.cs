@@ -113,6 +113,47 @@ namespace CSCPingServer
             return true;
         }
 
+        public static bool TryDeleteServer(string serverName, string ipAddress, out string errorMessage)
+        {
+            errorMessage = null;
+
+            string targetName = (serverName ?? string.Empty).Trim();
+            string targetIp = (ipAddress ?? string.Empty).Trim();
+
+            if (string.IsNullOrEmpty(targetName) && string.IsNullOrEmpty(targetIp))
+            {
+                errorMessage = "Please select a server to delete.";
+                return false;
+            }
+
+            List<ServerInfo> servers = LoadServers();
+            int removedCount = 0;
+
+            for (int i = servers.Count - 1; i >= 0; i--)
+            {
+                bool matchName = !string.IsNullOrEmpty(targetName) &&
+                                 string.Equals(servers[i].ServerName, targetName, StringComparison.OrdinalIgnoreCase);
+
+                bool matchIp = !string.IsNullOrEmpty(targetIp) &&
+                               string.Equals(servers[i].IPAddress, targetIp, StringComparison.OrdinalIgnoreCase);
+
+                if (matchName || matchIp)
+                {
+                    servers.RemoveAt(i);
+                    removedCount++;
+                }
+            }
+
+            if (removedCount == 0)
+            {
+                errorMessage = "Server not found in servers.json.";
+                return false;
+            }
+
+            SaveServers(servers);
+            return true;
+        }
+
         //public static void SaveServers(List<ServerInfo> servers)
         //{
         //    string json = JsonSerializer.Serialize(servers, new JsonSerializerOptions { WriteIndented = true });

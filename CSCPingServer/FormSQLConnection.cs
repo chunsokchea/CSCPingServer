@@ -87,5 +87,50 @@ namespace CSCPingServer
         {
             RefreshServerList();
         }
+
+        private void btmDel_Click(object sender, EventArgs e)
+        {
+            string serverName = string.Empty;
+            string ipAddress = string.Empty;
+
+            if (dgvList.CurrentRow != null && dgvList.CurrentRow.DataBoundItem is ServerInfo selectedServer)
+            {
+                serverName = selectedServer.ServerName;
+                ipAddress = selectedServer.IPAddress;
+            }
+            else
+            {
+                serverName = txtServer.Text;
+            }
+
+            if (string.IsNullOrWhiteSpace(serverName) && string.IsNullOrWhiteSpace(ipAddress))
+            {
+                MessageBox.Show("Select a row or enter a Server Name to delete.", "Delete Server", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            string displayLabel = !string.IsNullOrWhiteSpace(serverName) ? serverName : ipAddress;
+            DialogResult confirm = MessageBox.Show(
+                "Delete '" + displayLabel + "' from servers.json?",
+                "Confirm Delete",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+
+            if (confirm != DialogResult.Yes)
+            {
+                return;
+            }
+
+            string errorMessage;
+            if (!ServerStorage.TryDeleteServer(serverName, ipAddress, out errorMessage))
+            {
+                MessageBox.Show(errorMessage, "Delete Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            RefreshServerList();
+            MessageBox.Show("Deleted '" + displayLabel + "' from servers.json.", "Deleted", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
     }
 }

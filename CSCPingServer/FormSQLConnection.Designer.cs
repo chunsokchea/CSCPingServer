@@ -39,6 +39,7 @@ namespace CSCPingServer
             this.label2 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.cbIsMsSql = new System.Windows.Forms.CheckBox();
+            this.btmDel = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvList)).BeginInit();
             this.SuspendLayout();
             // 
@@ -70,7 +71,7 @@ namespace CSCPingServer
             // 
             // button1
             // 
-            this.button1.Location = new System.Drawing.Point(921, 23);
+            this.button1.Location = new System.Drawing.Point(773, 23);
             this.button1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(123, 39);
@@ -81,7 +82,7 @@ namespace CSCPingServer
             // 
             // btnCheck
             // 
-            this.btnCheck.Location = new System.Drawing.Point(773, 22);
+            this.btnCheck.Location = new System.Drawing.Point(642, 22);
             this.btnCheck.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnCheck.Name = "btnCheck";
             this.btnCheck.Size = new System.Drawing.Size(123, 39);
@@ -138,6 +139,17 @@ namespace CSCPingServer
             this.cbIsMsSql.Text = "Ms SQL Server";
             this.cbIsMsSql.UseVisualStyleBackColor = true;
             // 
+            // btmDel
+            // 
+            this.btmDel.Location = new System.Drawing.Point(931, 23);
+            this.btmDel.Margin = new System.Windows.Forms.Padding(4);
+            this.btmDel.Name = "btmDel";
+            this.btmDel.Size = new System.Drawing.Size(123, 39);
+            this.btmDel.TabIndex = 5;
+            this.btmDel.Text = "Delete";
+            this.btmDel.UseVisualStyleBackColor = true;
+            this.btmDel.Click += new System.EventHandler(this.btmDel_Click);
+            // 
             // FormSQLConnection
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -148,6 +160,7 @@ namespace CSCPingServer
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.dgvList);
+            this.Controls.Add(this.btmDel);
             this.Controls.Add(this.btnCheck);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.txtServer);
@@ -176,5 +189,6 @@ namespace CSCPingServer
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.CheckBox cbIsMsSql;
+        private System.Windows.Forms.Button btmDel;
     }
 }
